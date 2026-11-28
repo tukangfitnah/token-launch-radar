@@ -428,7 +428,7 @@ function actionFor(p: SnapshotProtocol, capital: number, chain: string): string 
   if (c.includes('prediction')) return `Fund $${capital} and place one market position on ${name}, then settle it when the market resolves.`;
   if (c.includes('curator') || c.includes('allocator')) return `Deposit $${capital} into a ${name} vault on ${chain} and keep the shares for the whole hold.`;
   if (c.includes('stable')) return `Mint or deposit $${capital} of the stable asset through ${name} on ${chain} and keep it in the position.`;
-  if (c.includes('rwa')) return `Mint $${capital} of the protocol's yield asset on ${chain} and hold it for the whole period.`;
+  if (c.includes('rwa')) return `Mint $${capital} of ${name}'s yield asset on ${chain} and hold it for the whole period.`;
   if (c.includes('insurance')) return `Buy $${capital} of cover from ${name} on ${chain} and keep the policy until it expires.`;
   if (c.includes('launchpad')) return `Commit $${capital} to a launch allocation on ${name} on ${chain} and hold the allocation through its sale.`;
   if (c.includes('privacy')) return `Deposit $${capital} into a private pool on ${name} on ${chain} and keep the receipt until you withdraw.`;
@@ -482,7 +482,7 @@ export function farmSteps(p: SnapshotProtocol, age: number | null): FarmStep[] {
     const others = p.chains.slice(1).join(', ');
     steps.splice(2, 0, {
       text: `Repeat the core action on each of its other chains, ${others}, so the position is visible on every chain it runs on.`,
-      cost: `about $${capital} more capital in total`,
+      cost: `about $${capital * (p.chains.length - 1)} more capital in total`,
       time: '20 minutes per chain',
     });
   }

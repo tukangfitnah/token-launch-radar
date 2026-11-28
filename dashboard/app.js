@@ -96,7 +96,7 @@
     if (c.indexOf('prediction') >= 0) return 'Fund $' + capital + ' and place one market position on ' + name + ', then settle it when the market resolves.';
     if (c.indexOf('curator') >= 0 || c.indexOf('allocator') >= 0) return 'Deposit $' + capital + ' into a ' + name + ' vault on ' + chain + ' and keep the shares for the whole hold.';
     if (c.indexOf('stable') >= 0) return 'Mint or deposit $' + capital + ' of the stable asset through ' + name + ' on ' + chain + ' and keep it in the position.';
-    if (c.indexOf('rwa') >= 0) return "Mint $" + capital + " of the protocol's yield asset on " + chain + ' and hold it for the whole period.';
+    if (c.indexOf('rwa') >= 0) return "Mint $" + capital + " of " + name + "'s yield asset on " + chain + ' and hold it for the whole period.';
     if (c.indexOf('insurance') >= 0) return 'Buy $' + capital + ' of cover from ' + name + ' on ' + chain + ' and keep the policy until it expires.';
     if (c.indexOf('launchpad') >= 0) return 'Commit $' + capital + ' to a launch allocation on ' + name + ' on ' + chain + ' and hold the allocation through its sale.';
     if (c.indexOf('privacy') >= 0) return 'Deposit $' + capital + ' into a private pool on ' + name + ' on ' + chain + ' and keep the receipt until you withdraw.';
@@ -122,7 +122,7 @@
       { text: 'Write the wallet, the dates and every transaction in a farm log so you can repeat the position or unwind it.', cost: 'nothing but the log', time: '5 minutes' }
     ];
     if (p.chains && p.chains.length > 1) {
-      steps.splice(2, 0, { text: 'Repeat the core action on each of its other chains, ' + p.chains.slice(1).join(', ') + ', so the position is visible on every chain it runs on.', cost: 'about $' + capital + ' more capital in total', time: '20 minutes per chain' });
+      steps.splice(2, 0, { text: 'Repeat the core action on each of its other chains, ' + p.chains.slice(1).join(', ') + ', so the position is visible on every chain it runs on.', cost: 'about $' + (capital * (p.chains.length - 1)) + ' more capital in total', time: '20 minutes per chain' });
     }
     return steps.map(stepText);
   }
